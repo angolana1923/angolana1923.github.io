@@ -60,10 +60,10 @@ nav{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 18px}
 
 /* MARQUEE partner */
 .marq{background:var(--blu);overflow:hidden;padding:26px 0;margin:12px;border-radius:var(--r)}
-.track{display:flex;gap:70px;width:max-content;animation:mq 38s linear infinite;align-items:center}
-.track img{height:42px;width:auto;opacity:.95}
+.track{display:flex;width:max-content;align-items:center;will-change:transform;transform:translate3d(0,0,0)}
+.track img{height:42px;width:auto;opacity:.95;margin-right:70px;flex:0 0 auto}
 @keyframes mq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.track,.word .row{animation:none}}
+@media(prefers-reduced-motion:reduce){.word .row{animation:none}}
 
 /* SEZIONI */
 .sec{padding:110px 0}
@@ -257,7 +257,7 @@ footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12
  .chips{margin-top:24px}.chips img{width:44px;height:44px;padding:7px}.chips em{font-size:13px;margin-left:20px}
  .hero-img{min-height:340px}
  .tag b{font-size:24px}
- .marq{padding:18px 0}.track{gap:44px}.track img{height:30px}
+ .marq{padding:18px 0}.track img{height:30px;margin-right:44px}
  h2.d{font-size:clamp(44px,13vw,64px);margin:10px 0 16px}
  .lead{font-size:16px}
  .about{gap:22px}
@@ -530,7 +530,17 @@ draw('tutte');
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.f)}));
 const L=[...document.querySelectorAll('.logos img')].slice(0,11).map(i=>`<img src="${i.src}" alt="${i.alt}">`).join('');
 document.getElementById('mq').innerHTML=`<img src="${document.querySelector('.main-p img').src}" alt="Santangelo Outlet Village">`+L+`<img src="${document.querySelector('.main-p img').src}" alt="">`+L;
-document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
+
+(()=>{const tr=document.getElementById('mq');let x=0,w=0,last=0;
+ const measure=()=>{w=tr.scrollWidth/2};measure();
+ tr.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',measure)});
+ addEventListener('resize',measure);addEventListener('load',measure);
+ const step=ts=>{const dt=last?Math.min(ts-last,64):16;last=ts;
+  const sp=innerWidth<760?40:55; // pixel al secondo
+  x-=sp*dt/1000; if(w>0&&-x>=w)x+=w;
+  tr.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';requestAnimationFrame(step)};
+ document.addEventListener('visibilitychange',()=>{last=0});
+ requestAnimationFrame(step);})();document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
 
 const cf=document.getElementById('cform');
 cf.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(cf),err=document.getElementById('cferr');
