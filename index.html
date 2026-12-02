@@ -212,6 +212,22 @@ tr.me td{background:var(--blu)}tr.me td:first-child{border-radius:12px 0 0 12px}
 .contact p{color:#4B556B}
 @media(max-width:760px){.contact{grid-template-columns:1fr}}
 
+
+.cform{background:#fff;border-radius:22px;padding:30px;margin-top:14px;display:grid;gap:16px}
+.cf-head small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blu);font-weight:800}
+.cf-head strong{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#4B556B}
+.cform input,.cform select,.cform textarea{font:500 16px var(--sans);color:var(--txt);background:#F4F6FA;border:1.5px solid #DDE3EE;border-radius:14px;padding:13px 15px;min-height:48px;width:100%}
+.cform textarea{resize:vertical}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--blu);background:#fff}
+.cform .cf-ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px}
+.cf-ck input{width:20px;height:20px;min-height:0;margin-top:2px;flex:0 0 auto;accent-color:var(--blu)}
+.cf-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cform .pill{border:0;cursor:pointer;font-family:var(--sans)}
+.cf-err{color:#C8352E;font-size:14px;font-weight:600}
+.cf-note{font-size:13px;color:#6B7489}
+@media(max-width:760px){.cf-row{grid-template-columns:1fr}}
 /* FOOTER */
 footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12px;padding:70px 0 30px}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -397,6 +413,18 @@ footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12
    <div><small>Email</small><strong>angolana1923@gmail.com</strong><p>Informazioni, sponsorizzazioni, stampa e biglietti. Vuoi diventare partner? Scrivici.</p></div>
    <div><small>Instagram e Facebook</small><strong>@angolana1923_</strong><p>Formazioni, risultati, foto e dietro le quinte.</p></div>
   </div>
+  <form class="cform" id="cform" novalidate>
+   <div class="cf-head"><small>Modulo di contatto</small><strong>Mandaci un messaggio</strong></div>
+   <div class="cf-row">
+    <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+   </div>
+   <label>Argomento<select name="arg"><option>Informazioni</option><option>Sponsorizzazioni e partnership</option><option>Stampa e media</option><option>Biglietti e stadio</option><option>Altro</option></select></label>
+   <label>Messaggio<textarea name="msg" rows="5" required></textarea></label>
+   <label class="cf-ck"><input type="checkbox" name="ok" required> Ho letto l'informativa: i dati inseriti servono solo a rispondere al messaggio e non vengono ceduti a terzi.</label>
+   <div class="cf-foot"><button class="pill" type="submit">Invia messaggio <span class="ar">→</span></button><span class="cf-err" id="cferr" role="alert"></span></div>
+   <p class="cf-note">Premendo "Invia" si apre la tua app di posta con il messaggio già pronto, indirizzato ad angolana1923@gmail.com.</p>
+  </form>
  </div>
 </section>
 
@@ -442,6 +470,16 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 const L=[...document.querySelectorAll('.logos img')].slice(0,11).map(i=>`<img src="${i.src}" alt="${i.alt}">`).join('');
 document.getElementById('mq').innerHTML=`<img src="${document.querySelector('.main-p img').src}" alt="Santangelo Outlet Village">`+L+`<img src="${document.querySelector('.main-p img').src}" alt="">`+L;
 document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
+
+const cf=document.getElementById('cform');
+cf.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(cf),err=document.getElementById('cferr');
+ const nome=(d.get('nome')||'').trim(),em=(d.get('email')||'').trim(),msg=(d.get('msg')||'').trim();
+ if(!nome||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!msg){err.textContent='Compila nome, un\'email valida e il messaggio.';return}
+ if(!d.get('ok')){err.textContent="Spunta l'informativa per continuare.";return}
+ err.textContent='';
+ const sub='[Sito] '+d.get('arg')+' – '+nome, body=msg+'\n\n—\n'+nome+'\n'+em;
+ location.href='mailto:angolana1923@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }
