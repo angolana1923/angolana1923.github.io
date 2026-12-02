@@ -241,6 +241,67 @@ footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12
 @media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* MOBILE */
+.kv>*,.fg>*,.bento>*,.vs>*{min-width:0}
+.fr b{white-space:nowrap}
+@media(max-width:760px){
+ body{font-size:16px}
+ .wrap{padding:0 18px}
+ .sec{padding:64px 0}
+ .light,.marq,.ft,footer{margin:8px}
+ .hero{padding:8px}
+ .hero-card{padding:104px 20px 20px;gap:24px;border-radius:20px}
+ .hero p.sub{font-size:17px;margin:14px 0 22px}
+ .hero .btns .pill{width:100%;justify-content:center}
+ .chips{margin-top:24px}.chips img{width:44px;height:44px;padding:7px}.chips em{font-size:13px;margin-left:20px}
+ .hero-img{min-height:340px}
+ .tag b{font-size:24px}
+ .marq{padding:18px 0}.track{gap:44px}.track img{height:30px}
+ h2.d{font-size:clamp(44px,13vw,64px);margin:10px 0 16px}
+ .lead{font-size:16px}
+ .about{gap:22px}
+ .shield{width:96px;max-width:96px;justify-self:start;border-radius:22px}
+ .about .big{font-size:24px}
+ .years{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+ .years div{padding:14px 12px}.years b{font-size:30px}.years p{font-size:12px}
+ .bento{grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+ .b{padding:20px;border-radius:18px}
+ .vs{grid-template-columns:1fr;gap:6px;margin:18px 0}
+ .vs div,.vs div:last-child{text-align:left;font-size:40px}
+ .vs span{font-size:24px}
+ .meta{gap:16px}.meta b{font-size:15px}
+ .b.next .dr{width:240px}
+ .fr{font-size:14px;gap:10px}.fr b{font-size:22px}
+ .o{width:24px;height:24px;font-size:12px;margin-right:10px;flex:0 0 auto}
+ .b.stat{min-height:120px}.b.stat strong{font-size:56px}
+ .news{gap:12px;margin-top:30px}
+ .card.big .ph{aspect-ratio:4/3;flex:none}.card.big .tx{padding:22px;justify-content:flex-start}.card.big h3{font-size:24px}
+ .card h3{font-size:20px}
+ .gal{padding:6px 18px 16px;margin-top:28px}.gal figure{flex-basis:72vw}
+ .word{padding:30px 0}.word span{font-size:96px}
+ .tabs{margin:20px 0 14px}.tabs button{padding:9px 16px;font-size:14px}
+ .li{padding:12px 14px;gap:10px;border-radius:14px}.li .s{font-size:20px}
+ .tbl{padding:4px 8px;border-radius:18px;margin-top:28px}
+ table{font-size:14px}td,th{padding:11px 6px}td.p{font-size:20px}
+ .staff{margin:28px 0 10px;gap:10px}.staff div{padding:20px}.staff strong{font-size:34px}
+ .roster{grid-template-columns:1fr 1fr;gap:10px}.grp{padding:18px}.grp li{font-size:14px}
+ .stad{gap:10px;margin-top:28px}.stad .im{min-height:240px}
+ .kv{gap:10px}.kv div{padding:16px;min-height:104px}.kv strong{font-size:26px;word-break:break-word}
+ .kv .wide{padding:18px!important}.kv .wide strong{font-size:26px!important}
+ .main-p{padding:26px;margin-top:28px}.main-p img{height:52px}
+ .logos{gap:10px}.logos div{height:96px;padding:14px}.logos img{max-height:44px}
+ .contact{gap:10px;margin-top:28px}.contact div{padding:22px}
+ .cform{padding:22px}
+ footer{padding:48px 0 22px}
+ .fg{grid-template-columns:1fr 1fr;gap:24px}.fg>div:first-child{grid-column:span 2}
+ .fg a{word-break:break-word}
+ .fword{margin-top:36px;font-size:17vw}
+ .fg>div:last-child{grid-column:span 2}
+ .grp h3{font-size:11px;letter-spacing:.1em;gap:8px}
+ .legal{font-size:12px}
+}
+@media(max-width:380px){.roster{grid-template-columns:1fr}.years{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
