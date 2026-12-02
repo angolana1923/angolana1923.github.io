@@ -482,9 +482,10 @@ footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12
    </div>
    <label>Argomento<select name="arg"><option>Informazioni</option><option>Sponsorizzazioni e partnership</option><option>Stampa e media</option><option>Biglietti e stadio</option><option>Altro</option></select></label>
    <label>Messaggio<textarea name="msg" rows="5" required></textarea></label>
-   <label class="cf-ck"><input type="checkbox" name="ok" required> Ho letto l'informativa: i dati inseriti servono solo a rispondere al messaggio e non vengono ceduti a terzi.</label>
+   <label class="cf-ck"><input type="checkbox" name="ok" required> Ho letto l'informativa: i dati inseriti servono solo a rispondere al messaggio. L'invio passa dal servizio FormSubmit, che lo inoltra all'email della società; i dati non vengono usati per altri scopi.</label>
    <div class="cf-foot"><button class="pill" type="submit">Invia messaggio <span class="ar">→</span></button><span class="cf-err" id="cferr" role="alert"></span></div>
-   <p class="cf-note">Premendo "Invia" si apre la tua app di posta con il messaggio già pronto, indirizzato ad angolana1923@gmail.com.</p>
+   <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+   <p class="cf-note" id="cfnote">Il messaggio arriva direttamente alla società. In alternativa scrivi ad <a href="mailto:angolana1923@gmail.com" style="text-decoration:underline">angolana1923@gmail.com</a>.</p>
   </form>
  </div>
 </section>
@@ -543,13 +544,19 @@ document.getElementById('mq').innerHTML=`<img src="${document.querySelector('.ma
  requestAnimationFrame(step);})();document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
 
 const cf=document.getElementById('cform');
-cf.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(cf),err=document.getElementById('cferr');
+cf.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(cf),err=document.getElementById('cferr'),btn=cf.querySelector('button');
  const nome=(d.get('nome')||'').trim(),em=(d.get('email')||'').trim(),msg=(d.get('msg')||'').trim();
- if(!nome||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!msg){err.textContent='Compila nome, un\'email valida e il messaggio.';return}
- if(!d.get('ok')){err.textContent="Spunta l'informativa per continuare.";return}
- err.textContent='';
- const sub='[Sito] '+d.get('arg')+' – '+nome, body=msg+'\n\n—\n'+nome+'\n'+em;
- location.href='mailto:angolana1923@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+ if(!nome||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!msg){err.style.color='#C8352E';err.textContent='Compila nome, un\'email valida e il messaggio.';return}
+ if(!d.get('ok')){err.style.color='#C8352E';err.textContent="Spunta l'informativa per continuare.";return}
+ if(d.get('_honey'))return;
+ btn.disabled=true;btn.style.opacity=.6;err.style.color='#4B556B';err.textContent='Invio in corso…';
+ try{const r=await fetch('https://formsubmit.co/ajax/angolana1923@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({Nome:nome,Email:em,Argomento:d.get('arg'),Messaggio:msg,_subject:'[Sito] '+d.get('arg')+' – '+nome,_replyto:em,_template:'table',_captcha:'false'})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&String(j.success)!=='false'){cf.reset();err.style.color='#1F9D55';err.textContent='Messaggio inviato, grazie! Ti risponderemo al più presto.'}
+  else throw 0}
+ catch(_){err.style.color='#C8352E';err.innerHTML='Invio non riuscito. Scrivici direttamente ad <a href="mailto:angolana1923@gmail.com" style="text-decoration:underline">angolana1923@gmail.com</a>.'}
+ finally{btn.disabled=false;btn.style.opacity=1}
 });
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
