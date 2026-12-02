@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angolana 1923 – Sito ufficiale</title>
+<meta name="theme-color" content="#070A12">
+<style>
+@font-face{font-family:Bison;font-weight:300;src:url({{Bison-Light.woff}}) format('woff')}
+@font-face{font-family:Bison;font-weight:400;src:url({{Bison-Regular.woff}}) format('woff')}
+@font-face{font-family:Bison;font-weight:700;src:url({{Bison-Bold.woff}}) format('woff')}
+:root{--ink:#070A12;--ink2:#0E1424;--card:#121A2E;--blu:#022C83;--blu2:#1E50DC;--oro:#F6C70F;--cream:#EDF0F6;--txt:#11151F;--mut:#8A93A8;--sans:"Manrope","Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--r:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--ink);color:#fff;font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.d{font-family:Bison,Impact,sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:.005em;line-height:.9}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.light .eyebrow{color:var(--blu)}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 28px;font-weight:700;font-size:16px;background:var(--oro);color:var(--ink);transition:transform .2s,box-shadow .2s;min-height:44px}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(246,199,15,.35)}
+.pill .ar{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--oro);font-size:13px}
+.pill.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* NAV a pillola */
+nav{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 18px}
+.navin{max-width:1240px;margin:0 auto;background:#fff;color:var(--txt);border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 8px 8px 18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:40px;width:auto}
+.logo b{font-family:Bison,Impact,sans-serif;font-size:24px;letter-spacing:.02em;line-height:1}
+.logo small{display:block;font-size:10px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.menu{display:flex;gap:22px;list-style:none;font-size:15px;font-weight:600}
+.menu a{white-space:nowrap}.menu a:hover{color:var(--blu)}
+.menu .hl{color:var(--blu);font-weight:800}
+.navin .pill{padding:10px 20px;font-size:15px}
+.burger{display:none;background:var(--ink);color:#fff;border:0;border-radius:999px;font:700 14px var(--sans);padding:12px 18px;cursor:pointer;min-height:44px}
+@media(max-width:1080px){.menu{display:none;position:absolute;top:72px;left:18px;right:18px;flex-direction:column;background:#fff;border-radius:22px;padding:20px 24px;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}.menu.open{display:flex}.burger{display:block}.navin>.pill{display:none}}
+
+/* HERO */
+.hero{padding:12px}
+.hero-card{position:relative;overflow:hidden;border-radius:var(--r);min-height:92vh;background:radial-gradient(120% 90% at 0% 100%,var(--blu2) 0%,var(--blu) 30%,#04102E 60%,#020409 100%);display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:20px;padding:140px 56px 56px}
+.hero-card:before{content:"";position:absolute;right:-12%;top:-20%;width:70%;height:90%;background:radial-gradient(closest-side,rgba(246,199,15,.28),transparent);filter:blur(20px)}
+.hero h1{font-size:clamp(64px,12vw,190px);position:relative}
+.hero h1 span{color:var(--oro)}
+.hero p.sub{max-width:520px;color:#C9D3EA;font-size:19px;margin:20px 0 30px;position:relative}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.hero-img{position:relative;align-self:stretch;border-radius:20px;overflow:hidden;min-height:440px}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img .tag{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(7,10,18,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px}
+.tag small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);font-weight:700}
+.tag b{display:block;font-family:Bison,Impact,sans-serif;font-size:30px;text-transform:uppercase;line-height:1;margin:6px 0 4px}
+.tag span{font-size:14px;color:#C9D3EA}
+.chips{display:flex;margin-top:34px;position:relative}
+.chips img{width:54px;height:54px;border-radius:50%;object-fit:contain;background:var(--blu);border:2px solid #fff;padding:9px;margin-right:-12px}
+.chips em{font-style:normal;align-self:center;margin-left:26px;font-size:14px;color:#C9D3EA}
+@media(max-width:900px){.hero-card{grid-template-columns:1fr;padding:120px 24px 28px;min-height:0}.hero-img{min-height:380px}.hero h1{font-size:clamp(60px,19vw,110px)}}
+
+/* MARQUEE partner */
+.marq{background:var(--blu);overflow:hidden;padding:26px 0;margin:12px;border-radius:var(--r)}
+.track{display:flex;gap:70px;width:max-content;animation:mq 38s linear infinite;align-items:center}
+.track img{height:42px;width:auto;opacity:.95}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track,.word .row{animation:none}}
+
+/* SEZIONI */
+.sec{padding:110px 0}
+.light{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12px}
+.dots{background-image:radial-gradient(rgba(2,44,131,.14) 1.2px,transparent 1.2px);background-size:22px 22px}
+h2.d{font-size:clamp(52px,7vw,104px);margin:14px 0 22px}
+h2.d span{color:var(--oro)}.light h2.d span{color:var(--blu)}
+.lead{font-size:19px;color:var(--mut);max-width:640px}.light .lead{color:#4B556B}
+.src{font-size:13px;color:var(--mut);margin-top:18px}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.about .big{font-size:clamp(30px,3.6vw,50px);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.about .big b{color:var(--blu)}
+.shield{position:relative;width:100%;max-width:280px;justify-self:center;aspect-ratio:1;border-radius:50%;background:#fff;border:1px solid #DDE3EE;display:grid;place-items:center;overflow:hidden}
+.shield img{width:44%;opacity:.9}
+.years{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.years div{background:#fff;border-radius:18px;padding:20px}
+.years b{font-family:Bison,Impact,sans-serif;font-size:44px;color:var(--blu);line-height:1}
+.years p{font-size:15px;color:#4B556B;margin-top:6px}
+@media(max-width:900px){.about{grid-template-columns:1fr}.years{grid-template-columns:1fr}}
+
+/* MATCH CENTRE (bento) */
+.center{text-align:center}.center .lead{margin:0 auto}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:14px;margin-top:50px;text-align:left}
+.b{background:var(--ink);color:#fff;border-radius:22px;padding:26px;position:relative;overflow:hidden}
+.b.next{grid-column:span 2;grid-row:span 2;background:radial-gradient(130% 120% at 100% 0%,var(--blu2),var(--blu) 40%,#04102E);display:flex;flex-direction:column;justify-content:space-between}
+.b.next .dr{position:absolute;right:-50px;bottom:-30px;width:360px;opacity:.14}
+.b small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);font-weight:700}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:26px 0;position:relative}
+.vs div{font-family:Bison,Impact,sans-serif;font-size:clamp(34px,4vw,58px);text-transform:uppercase;line-height:.92}
+.vs div:last-child{text-align:right}.vs span{font-family:Bison;font-weight:300;font-size:34px;color:var(--oro)}
+.meta{display:flex;gap:26px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;position:relative}
+.meta em{display:block;font-style:normal;font-size:12px;color:#AFC0EA;letter-spacing:.1em;text-transform:uppercase}
+.meta b{font-size:17px}
+.b.form{grid-column:span 2;grid-row:span 2}
+.fr{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}
+.fr:last-child{border:0}
+.o{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px;font-weight:800;margin-right:12px}
+.o.V{background:#1F9D55}.o.P{background:#8A93A8}.o.S{background:#C8352E}
+.fr b{font-family:Bison,Impact,sans-serif;font-size:26px}
+.b.stat{display:flex;flex-direction:column;justify-content:space-between;background:#fff;color:var(--txt);border:1px solid #DDE3EE}
+.b.stat strong{font-family:Bison,Impact,sans-serif;font-size:76px;line-height:.9;color:var(--blu)}
+.b.stat span{font-size:15px;color:#4B556B}
+.b.stat.gold{background:var(--oro);border:0}.b.stat.gold strong{color:var(--ink)}.b.stat.gold span{color:#3A2F05}
+.b.stat.dk{background:var(--ink)}.b.stat.dk strong{color:var(--oro)}.b.stat.dk span{color:#C9D3EA}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr}.b.next,.b.form{grid-column:span 2;grid-row:auto}}
+
+/* FALLA TUA */
+.ft{margin:12px;border-radius:var(--r);overflow:hidden;position:relative;background:#000}
+.ft img.bn{width:100%;aspect-ratio:3/1;object-fit:cover;opacity:.92}
+.ft .box{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;padding:56px;background:linear-gradient(180deg,#0A0F1C,var(--ink));position:relative}
+.ft .box p{color:#C9D3EA;margin-top:8px}
+.ft ul{list-style:none;margin:20px 0 26px}.ft li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;gap:12px;align-items:center}
+.ft li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oro)}
+.ftsub{font-family:Bison;font-weight:300;font-size:clamp(28px,3vw,42px);text-transform:uppercase;color:var(--oro)}
+@media(max-width:900px){.ft .box{grid-template-columns:1fr;padding:32px 24px}}
+
+/* NOTIZIE */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s;border:1px solid rgba(255,255,255,.06)}
+.card:hover{transform:translateY(-4px)}
+.card .ph{aspect-ratio:4/3;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .ph img{transform:scale(1.05)}
+.card .tx{padding:22px}
+.card .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);font-weight:700}
+.card h3{font-size:22px;line-height:1.2;margin:8px 0;font-weight:800;letter-spacing:-.01em}
+.card p{color:#AEB7CB;font-size:15px}.card .dt{font-size:13px;color:var(--mut);margin-top:14px}
+.card.big{grid-column:span 2;flex-direction:row}.card.big .ph{flex:1.2;aspect-ratio:auto}.card.big .tx{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}.card.big h3{font-size:32px}
+@media(max-width:900px){.news{grid-template-columns:1fr}.card.big{grid-column:auto;flex-direction:column}}
+
+/* GALLERIA */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 28px 20px;margin-top:40px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 min(320px,78vw);aspect-ratio:4/5;border-radius:22px;overflow:hidden;position:relative;scroll-snap-align:start}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(7,10,18,.7);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+
+/* PAROLA GIGANTE */
+.word{overflow:hidden;padding:60px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.word .row{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite}
+.word span{font-family:Bison,Impact,sans-serif;font-weight:700;font-size:clamp(110px,16vw,240px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--oro);text-transform:uppercase}
+.word span:nth-child(even){-webkit-text-stroke-color:var(--blu2)}
+
+/* CALENDARIO */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 20px}
+.tabs button{font:600 15px var(--sans);padding:11px 20px;border-radius:999px;border:1.5px solid #C9D1E0;background:#fff;color:var(--txt);cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{display:grid;gap:8px}
+.li{display:grid;grid-template-columns:54px 130px 1fr 90px 80px;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 20px;font-size:16px}
+.li .g{color:var(--mut);font-weight:700}.li .dd{color:#4B556B;font-size:15px;text-transform:capitalize}
+.li .h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 10px;text-align:center}
+.li .h.c{background:var(--blu);color:#fff}.li .h.f{background:#E2E7F1;color:#4B556B}
+.li .s{font-family:Bison,Impact,sans-serif;font-size:24px;text-align:right}
+.li.nx{outline:2px solid var(--oro)}
+.li.ret{margin-top:20px}
+@media(max-width:760px){.li{grid-template-columns:40px 1fr 70px;font-size:15px}.li .dd,.li .h{display:none}}
+
+/* CLASSIFICA */
+.tbl{background:var(--card);border-radius:22px;padding:10px 18px;margin-top:40px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:14px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}
+td{padding:13px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
+td.t{text-align:left;font-weight:600}td.p{font-family:Bison,Impact,sans-serif;font-size:24px}
+tr.me td{background:var(--blu)}tr.me td:first-child{border-radius:12px 0 0 12px}tr.me td:last-child{border-radius:0 12px 12px 0}tr.me td.p{color:var(--oro)}
+@media(max-width:700px){.hm{display:none}}
+
+/* SQUADRA */
+.staff{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:40px 0 14px}
+.staff div{background:var(--ink);color:#fff;border-radius:22px;padding:26px}
+.staff small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);font-weight:700}
+.staff strong{display:block;font-family:Bison,Impact,sans-serif;font-size:44px;text-transform:uppercase;line-height:1;margin-top:8px}
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grp{background:#fff;border-radius:22px;padding:24px}
+.grp h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blu);font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between}
+.grp h3 em{font-style:normal;color:var(--mut)}
+.grp ul{list-style:none}.grp li{padding:9px 0;border-bottom:1px solid #E4E8F0;font-size:16px;font-weight:600}.grp li:last-child{border:0}
+@media(max-width:900px){.roster{grid-template-columns:1fr 1fr}.staff{grid-template-columns:1fr}}
+@media(max-width:520px){.roster{grid-template-columns:1fr}}
+
+/* STADIO */
+.stad{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.stad .im{border-radius:22px;overflow:hidden;min-height:460px;position:relative}
+.stad .im img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv div{background:var(--card);border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:140px}
+.kv small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);font-weight:700}
+.kv strong{font-family:Bison,Impact,sans-serif;font-size:40px;text-transform:uppercase;line-height:1}
+.kv .wide{grid-column:span 2;background:var(--oro);color:var(--ink);flex-direction:row;align-items:center}
+.kv .wide strong{font-size:34px}
+@media(max-width:900px){.stad{grid-template-columns:1fr}.stad .im{min-height:320px}}
+
+/* PARTNER */
+.main-p{background:radial-gradient(120% 140% at 0% 100%,var(--blu2),var(--blu) 45%,#04102E);border-radius:22px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:40px;position:relative;overflow:hidden}
+.main-p img{height:76px;width:auto;position:relative}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.logos div{background:var(--card);border-radius:20px;height:120px;display:grid;place-items:center;padding:20px;border:1px solid rgba(255,255,255,.06)}
+.logos img{max-height:56px;max-width:80%;width:auto;object-fit:contain}
+.others{margin-top:18px;color:#AEB7CB;font-size:15px}.others b{color:var(--oro);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-right:10px}
+@media(max-width:900px){.logos{grid-template-columns:1fr 1fr}}
+
+/* CONTATTI */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.contact div{background:#fff;border-radius:22px;padding:30px}
+.contact small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blu);font-weight:800}
+.contact strong{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;margin:8px 0;word-break:break-word}
+.contact p{color:#4B556B}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12px;padding:70px 0 30px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.fg h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.fg a{display:block;padding:5px 0;font-weight:600}.fg a:hover{color:var(--blu)}
+.fb{display:flex;align-items:center;gap:14px}.fb img{height:70px}
+.fb b{font-family:Bison,Impact,sans-serif;font-size:34px;line-height:.9;text-transform:uppercase}
+.fword{font-family:Bison,Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(60px,13vw,186px);line-height:.8;color:var(--blu);margin-top:60px;white-space:nowrap;overflow:hidden}
+.fword span{color:var(--oro);-webkit-text-stroke:0}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #D3DAE6;padding-top:20px;margin-top:20px;font-size:14px;color:#4B556B}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="navin">
+ <a class="logo" href="#top"><img src="{{stemma.png}}" alt="Stemma Angolana 1923"><div><b>Angolana 1923</b><small>Città Sant'Angelo</small></div></a>
+ <ul class="menu">
+  <li><a href="#fallatua" class="hl">#FallaTua</a></li>
+  <li><a href="#partite">Partite</a></li>
+  <li><a href="#notizie">Notizie</a></li>
+  <li><a href="#calendario">Calendario</a></li>
+  <li><a href="#classifica">Classifica</a></li>
+  <li><a href="#squadra">Squadra</a></li>
+  <li><a href="#stadio">Stadio</a></li>
+  <li><a href="#partner">Partner</a></li>
+ </ul>
+ <a class="pill" href="#partite">Prossima partita <span class="ar">→</span></a>
+ <button class="burger" aria-label="Apri il menu" onclick="document.querySelector('.menu').classList.toggle('open')">Menu</button>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="hero-card">
+  <div class="grain"></div>
+  <div>
+   <div class="eyebrow" style="position:relative">Promozione Abruzzo · Girone B · 2026/27</div>
+   <h1 class="d">Angolana<br><span>1923</span></h1>
+   <p class="sub">Il calcio di Città Sant'Angelo. Ogni domenica al Petruzzi, con la maglia nerazzurra e il drago sul petto.</p>
+   <div class="btns"><a class="pill" href="#partite">Match centre <span class="ar">→</span></a><a class="pill ghost" href="#fallatua">#FallaTua · Azionariato popolare</a></div>
+   <div class="chips"><img src="{{l_outlet.png}}" alt="Santangelo Outlet Village"><img src="{{l_mecplant.png}}" alt="Mecplant"><img src="{{l_disinf.png}}" alt="Disinfestazioni"><img src="{{l_baritalia.png}}" alt="Bar Italia"><img src="{{l_era.png}}" alt="Xera"><em>Con i partner del territorio</em></div>
+  </div>
+  <div class="hero-img"><img src="{{g6.jpg}}" alt="Il numero 10 dell'Angolana al tiro"><div class="tag" id="heroNext"></div></div>
+ </div>
+</header>
+
+<div class="marq" aria-label="Partner"><div class="track" id="mq"></div></div>
+
+<section class="sec light" id="club">
+ <div class="wrap about">
+  <div class="shield reveal"><img src="{{stemma.png}}" alt="Stemma Angolana 1923"></div>
+  <div class="reveal">
+   <div class="eyebrow">Il club</div>
+   <p class="big" style="margin-top:16px">Dal <b>1923</b> il calcio è una storia della città. L'Angolana 1923 riparte nel 2026 con il <b>drago dorato</b> nello stemma e la stessa casa di sempre: il <b>Leonardo Petruzzi</b>.</p>
+   <div class="years">
+    <div><b>1923</b><p>Le prime partite dei giovani del paese</p></div>
+    <div><b>1969</b><p>Nasce il nome "Angolana" e lo stadio</p></div>
+    <div><b>2026</b><p>Riparte il calcio angolano</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec light dots" id="partite">
+ <div class="wrap center">
+  <div class="eyebrow">Match centre</div>
+  <h2 class="d">La domenica <span>nerazzurra</span></h2>
+  <p class="lead">Prossima partita, ultimi risultati e numeri della stagione.</p>
+  <div class="bento">
+   <div class="b next" id="next"></div>
+   <div class="b form"><small>Ultimi risultati</small><div id="form" style="margin-top:12px"></div></div>
+   <div class="b stat gold"><span>Punti</span><strong id="sP">22</strong></div>
+   <div class="b stat"><span>Vittorie</span><strong>8</strong></div>
+   <div class="b stat dk"><span>Gol fatti</span><strong>24</strong></div>
+   <div class="b stat"><span>Giornate</span><strong>12</strong></div>
+  </div>
+  <p class="src">Dopo 12 giornate: 8 vittorie, 1 pareggio e 3 sconfitte, 24 gol fatti e 13 subiti (fonti: Tuttocampo, SportAbruzzo).</p>
+ </div>
+</section>
+
+<section class="ft" id="fallatua">
+ <a href="https://claude.ai/artifact/UFFcRGsrw1wC6smV35fjLT" target="_blank" rel="noopener"><img class="bn" src="{{banner.jpg}}" alt="Falla tua. Vivila, costruiscila."></a>
+ <div class="box">
+  <div>
+   <div class="eyebrow">Progetto di partecipazione popolare</div>
+   <h2 class="d">Falla <span>tua</span></h2>
+   <div class="ftsub">Vivila, costruiscila.</div>
+   <p>L'Angolana non è soltanto una squadra da tifare: è una storia da vivere, un futuro da costruire insieme. Nasce il progetto di azionariato popolare dell'Angolana 1923: un'associazione dei tifosi, il Supporters' Trust, per dare a tutti voce nel futuro del club.</p>
+  </div>
+  <div>
+   <ul><li>Cos'è il Supporters' Trust</li><li>Come funziona l'associazione dei tifosi</li><li>Come partecipare</li></ul>
+   <a class="pill" href="https://claude.ai/artifact/UFFcRGsrw1wC6smV35fjLT" target="_blank" rel="noopener">Scopri l'azionariato popolare <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="notizie">
+ <div class="wrap">
+  <div class="eyebrow">Notizie</div>
+  <h2 class="d">Ultime dal <span>campo</span></h2>
+  <div class="news">
+   <article class="card big reveal"><div class="ph"><img src="{{g6.jpg}}" alt="Il numero 10 al tiro a Casoli"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Casolana – Angolana 2-2</h3><p>Un punto da Casoli nella 12ª giornata. In gol Quadrini e Croce.</p><div class="dt">29 novembre 2026</div></div></article>
+   <article class="card reveal"><div class="ph"><img src="{{g5.jpg}}" alt="Abbraccio di gruppo"></div><div class="tx"><div class="cat">Rubrica</div><h3>Novembre nerazzurro</h3><p>Quattro partite, quattro vittorie: il mese in immagini.</p><div class="dt">26 novembre 2026</div></div></article>
+   <article class="card reveal"><div class="ph"><img src="{{g0.jpg}}" alt="Esultanza contro il Sambuceto"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Angolana – Sambuceto 5-0</h3><p>Cinque gol al Petruzzi: Corica (doppietta), Croce, Quadrini e Brindisi.</p><div class="dt">22 novembre 2026</div></div></article>
+   <article class="card reveal"><div class="ph"><img src="{{g2.jpg}}" alt="Esultanza in maglia gialla"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Angolana – Virtus Castel Frentano 2-1</h3><p>In gol Corica e Palumbo nella 9ª giornata.</p><div class="dt">8 novembre 2026</div></div></article>
+   <article class="card reveal"><div class="ph" style="background:var(--blu);display:grid;place-items:center"><img src="{{l_outlet.png}}" alt="Santangelo Outlet Village" style="width:70%;height:auto;object-fit:contain"></div><div class="tx"><div class="cat">Partner</div><h3>Santangelo Outlet Village sulla nostra maglia</h3><p>Lo sponsor di maglia della stagione 2026/27.</p><div class="dt">Stagione 2026/27</div></div></article>
+  </div>
+ </div>
+ <div class="gal" id="gal">
+  <figure><img src="{{g3.jpg}}" alt="Contrasto a centrocampo"><figcaption>Elicese – Angolana · 01/11</figcaption></figure>
+  <figure><img src="{{g2.jpg}}" alt="Abbraccio in maglia gialla"><figcaption>Angolana – Virtus C. F. · 08/11</figcaption></figure>
+  <figure><img src="{{g1.jpg}}" alt="Azione del numero 10"><figcaption>Lauretum – Angolana · 15/11</figcaption></figure>
+  <figure><img src="{{g4.jpg}}" alt="Azione sulla trequarti"><figcaption>Angolana – Sambuceto · 22/11</figcaption></figure>
+  <figure><img src="{{g0.jpg}}" alt="Esultanza del numero 9"><figcaption>Angolana – Sambuceto · 22/11</figcaption></figure>
+  <figure><img src="{{g6.jpg}}" alt="Il numero 10 a Casoli"><figcaption>Casolana – Angolana · 29/11</figcaption></figure>
+ </div>
+</section>
+
+<div class="word" aria-hidden="true"><div class="row"><span>Angolana</span><span>1923</span><span>Angolana</span><span>1923</span><span>Angolana</span><span>1923</span><span>Angolana</span><span>1923</span></div></div>
+
+<section class="sec light" id="calendario">
+ <div class="wrap">
+  <div class="eyebrow">Stagione 2026/27</div>
+  <h2 class="d">Calendario e <span>risultati</span></h2>
+  <p class="lead">Le 30 giornate della Promozione Abruzzo, Girone B. In blu le partite al Petruzzi.</p>
+  <div class="tabs"><button class="on" data-f="tutte">Tutte</button><button data-f="casa">In casa</button><button data-f="fuori">In trasferta</button><button data-f="giocate">Risultati</button></div>
+  <div class="list" id="cal"></div>
+  <p class="src">Fonte: LND Comitato Regionale Abruzzo. Anticipi, posticipi e orari possono variare.</p>
+ </div>
+</section>
+
+<section class="sec" id="classifica">
+ <div class="wrap">
+  <div class="eyebrow">Promozione Abruzzo · Girone B</div>
+  <h2 class="d">La <span>classifica</span></h2>
+  <p class="lead">Dopo la 12ª giornata (29 novembre 2026).</p>
+  <div class="tbl"><table>
+   <thead><tr><th>#</th><th style="text-align:left">Squadra</th><th>PT</th><th class="hm">G</th><th class="hm">V</th><th class="hm">N</th><th class="hm">P</th><th class="hm">GF</th><th class="hm">GS</th></tr></thead>
+   <tbody id="tab"></tbody>
+  </table></div>
+  <p class="src">Fonti: SportAbruzzo, Tuttocampo.</p>
+ </div>
+</section>
+
+<section class="sec light" id="squadra">
+ <div class="wrap">
+  <div class="eyebrow">Prima squadra 2026/27</div>
+  <h2 class="d">La <span>squadra</span></h2>
+  <div class="staff">
+   <div><small>Allenatore</small><strong>Mister Cichella</strong></div>
+   <div><small>Direttore sportivo</small><strong>Danilo Florindi</strong></div>
+  </div>
+  <div class="roster">
+   <div class="grp"><h3>Portieri <em>3</em></h3><ul><li>Daniele Bozzelli</li><li>Sergio Pio</li><li>Raffaele Pracilio</li></ul></div>
+   <div class="grp"><h3>Difensori <em>9</em></h3><ul><li>Nicolò Aliprandi</li><li>Manuel Appezzato</li><li>Mirko Ciaccio</li><li>Niccolò De Fabritiis</li><li>Kevin D'Alessandro</li><li>Marco D'Alessandro</li><li>Sebastian Pistoia</li><li>Francesco Santuccione</li><li>Fabio Tommaselli</li></ul></div>
+   <div class="grp"><h3>Centrocampisti <em>6</em></h3><ul><li>Alessandro Croce</li><li>Filippo Luciani</li><li>Stefano Manzo</li><li>Matteo Milizia</li><li>Guido Palumbo</li><li>Daniele Quaranta</li></ul></div>
+   <div class="grp"><h3>Attaccanti <em>8</em></h3><ul><li>Roberto Brindisi</li><li>Giovanni Cesarone</li><li>Fernando Gastón Corica</li><li>Pierfrancesco D'Incecco</li><li>Aiman Louennous</li><li>Leonardo Papa</li><li>Julián Andrés Quadrini</li><li>Lorenzo Ventura</li></ul></div>
+  </div>
+  <p class="src">Rosa 2026/27: 26 giocatori (fonte: Tuttocampo). Numeri di maglia in aggiornamento.</p>
+ </div>
+</section>
+
+<section class="sec" id="stadio">
+ <div class="wrap">
+  <div class="eyebrow">La nostra casa</div>
+  <h2 class="d">Stadio <span>Leonardo Petruzzi</span></h2>
+  <div class="stad">
+   <div class="im"><img src="{{petruzzi.jpg}}" alt="Stadio Leonardo Petruzzi"></div>
+   <div class="kv">
+    <div><small>Dove</small><strong>Città Sant'Angelo</strong></div>
+    <div><small>Dal</small><strong>1969</strong></div>
+    <div><small>Posti</small><strong>2.020</strong></div>
+    <div><small>Calcio d'inizio</small><strong>Domenica 14:30</strong></div>
+    <a class="wide" href="https://www.google.com/maps/search/?api=1&query=Stadio+Leonardo+Petruzzi+Citt%C3%A0+Sant%27Angelo" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;background:var(--oro);color:var(--ink);border-radius:22px;padding:24px;grid-column:span 2"><strong style="font-family:Bison,Impact,sans-serif;font-size:34px;text-transform:uppercase">Come arrivare</strong><span class="ar" style="display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--oro);font-size:20px">→</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="partner" style="padding-top:20px">
+ <div class="wrap">
+  <div class="eyebrow">Chi ci sostiene</div>
+  <h2 class="d">Partner <span>ufficiali</span></h2>
+  <div class="main-p"><div class="grain"></div><div style="position:relative"><div class="eyebrow">Sponsor di maglia</div><div style="font-size:15px;color:#C9D3EA;margin-top:6px">Stagione 2026/27</div></div><img src="{{l_outlet.png}}" alt="Santangelo Outlet Village"></div>
+  <div class="logos">
+   <div><img src="{{l_mecplant.png}}" alt="Mecplant"></div><div><img src="{{l_laplafercart.png}}" alt="LaPlaFerCart"></div><div><img src="{{l_diiulio.png}}" alt="Di Iulio"></div><div><img src="{{l_berardinucci.png}}" alt="Berardinucci"></div>
+   <div><img src="{{l_inerti.png}}" alt="Inerti Valfino"></div><div><img src="{{l_disinf.png}}" alt="Disinfestazioni C.&amp;D."></div><div><img src="{{l_era.png}}" alt="Xera"></div><div><img src="{{l_wepa.png}}" alt="Wepa"></div>
+   <div><img src="{{l_ardente.png}}" alt="Ardente Impianti"></div><div><img src="{{l_anziani.png}}" alt="Abruzzo Anziani"></div><div><img src="{{l_baritalia.png}}" alt="Bar Italia" style="max-height:84px;max-width:90%"></div><div><img src="{{stemma.png}}" alt="Angolana 1923" style="max-height:70px"></div>
+  </div>
+  <div class="others"><b>Con il sostegno di</b>Tasmara Malandra · Tabaccheria Riv. 37</div>
+ </div>
+</section>
+
+<section class="sec light" id="contatti">
+ <div class="wrap">
+  <div class="eyebrow">Contatti</div>
+  <h2 class="d">Scrivici, <span>seguici</span></h2>
+  <div class="contact">
+   <div><small>Email</small><strong>angolana1923@gmail.com</strong><p>Informazioni, sponsorizzazioni, stampa e biglietti. Vuoi diventare partner? Scrivici.</p></div>
+   <div><small>Instagram e Facebook</small><strong>@angolana1923_</strong><p>Formazioni, risultati, foto e dietro le quinte.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div class="fb"><img src="{{stemma.png}}" alt="Angolana 1923"><b>ANGOLANA 1923</b></div>
+   <div><h4>Partite</h4><a href="#partite">Match centre</a><a href="#calendario">Calendario</a><a href="#classifica">Classifica</a><a href="#squadra">Squadra</a></div>
+   <div><h4>Club</h4><a href="#club">Il club</a><a href="#stadio">Stadio Petruzzi</a><a href="#partner">Partner</a></div>
+   <div><h4>Contatti</h4><a href="#contatti">angolana1923@gmail.com</a><a href="#contatti">@angolana1923_</a><a href="https://claude.ai/artifact/UFFcRGsrw1wC6smV35fjLT" target="_blank" rel="noopener" style="color:var(--blu)">#FallaTua</a></div>
+  </div>
+  <div class="fword">ANGOLANA <span>1923</span></div>
+  <div class="legal"><span>© 2026 ANGOLANA 1923</span><span>#ForzAngolana #Angolana1923</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const C=[
+[1,'2026-09-13','Turris Calcio Val Pescara','Angolana 1923','0-2'],[2,'2026-09-19','Angolana 1923','Silvi Castrum Calcio','0-2'],[3,'2026-09-27','Angolana 1923','Canosa Sannita','3-0'],[4,'2026-10-04',"San Vito '83",'Angolana 1923','4-0'],[5,'2026-10-11','Angolana 1923','Real Casalbordino','2-0'],[6,'2026-10-18','Ortona Calcio','Angolana 1923','2-0'],[7,'2026-10-25','Angolana 1923','Nuovo Chieti Calcio','3-0'],
+[8,'2026-11-01','Elicese','Angolana 1923','1-2'],[9,'2026-11-08','Angolana 1923','Virtus Castel Frentano','2-1'],[10,'2026-11-15','Lauretum 1952','Angolana 1923','1-3'],[11,'2026-11-22','Angolana 1923','Sambuceto Calcio','5-0'],
+[12,'2026-11-29','Casolana','Angolana 1923','2-2','14:30','Stadio Comunale, Casoli'],[13,'2026-12-06','Angolana 1923','Maiella Rapino',''],[14,'2026-12-13','Penne 1920','Angolana 1923',''],[15,'2026-12-20','Angolana 1923','Pianella 2012',''],
+[16,'2027-01-10','Angolana 1923','Turris Calcio Val Pescara',''],[17,'2027-01-17','Silvi Castrum Calcio','Angolana 1923',''],[18,'2027-01-24','Canosa Sannita','Angolana 1923',''],[19,'2027-01-31','Angolana 1923',"San Vito '83",''],[20,'2027-02-07','Real Casalbordino','Angolana 1923',''],[21,'2027-02-14','Angolana 1923','Ortona Calcio',''],[22,'2027-02-21','Nuovo Chieti Calcio','Angolana 1923',''],[23,'2027-02-28','Angolana 1923','Elicese',''],[24,'2027-03-07','Virtus Castel Frentano','Angolana 1923',''],[25,'2027-03-14','Angolana 1923','Lauretum 1952',''],[26,'2027-03-21','Sambuceto Calcio','Angolana 1923',''],[27,'2027-04-04','Angolana 1923','Casolana',''],[28,'2027-04-11','Maiella Rapino','Angolana 1923',''],[29,'2027-04-18','Angolana 1923','Penne 1920',''],[30,'2027-04-25','Pianella 2012','Angolana 1923','']];
+const ME='Angolana 1923',GG=['dom','lun','mar','mer','gio','ven','sab'],MM=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],GGl=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],MMl=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},f=s=>{const d=D(s);return GG[d.getDay()]+' '+d.getDate()+' '+MM[d.getMonth()]},home=m=>m[2]===ME;
+const sh=n=>n.replace(' Calcio','').replace('Calcio ','').replace(/ (1952|1920|2012)$/,'');
+const today=new Date();today.setHours(0,0,0,0);
+const nx=C.find(m=>D(m[1])>=today&&!m[4]),played=C.filter(m=>m[4]);
+const out=m=>{const[a,b]=m[4].split('-').map(Number);const x=home(m)?a:b,y=home(m)?b:a;return x>y?'V':x<y?'S':'P'};
+const ora=m=>m[5]||'14:30',campo=m=>m[6]||(home(m)?'Stadio Leonardo Petruzzi':'Da confermare');
+if(nx){const d=D(nx[1]);
+ document.getElementById('heroNext').innerHTML=`<small>Prossima partita · ${nx[0]}ª giornata</small><b>${sh(nx[2])} vs ${sh(nx[3])}</b><span>${GGl[d.getDay()]} ${d.getDate()} ${MMl[d.getMonth()]} · ore ${ora(nx)} · ${campo(nx)}</span>`;
+ document.getElementById('next').innerHTML=`<img class="dr" src="{{drago.png}}" alt=""><small>Prossima partita · ${nx[0]}ª giornata · ${home(nx)?'In casa':'In trasferta'}</small><div class="vs"><div>${nx[2]}</div><span>VS</span><div>${nx[3]}</div></div><div class="meta"><div><em>Data</em><b>${GGl[d.getDay()]} ${d.getDate()} ${MMl[d.getMonth()]}</b></div><div><em>Ora</em><b>${ora(nx)}</b></div><div><em>Campo</em><b>${campo(nx)}</b></div></div>`;
+}
+document.getElementById('form').innerHTML=played.slice(-5).reverse().map(m=>{const o=out(m);return `<div class="fr"><span style="display:flex;align-items:center"><span class="o ${o}">${o}</span>${sh(m[2])} – ${sh(m[3])}</span><b>${m[4]}</b></div>`}).join('');
+const T=[['Penne 1920',27],['Pianella 2012',24],["San Vito '83",23],['Sambuceto Calcio',23],['Angolana 1923',22,12,8,1,3,24,13],['Ortona Calcio',21],['Casolana',21],['Nuovo Chieti Calcio',19],['Lauretum 1952',19],['Silvi Castrum Calcio',15],['Elicese',15],['Maiella Rapino',13],['Virtus Castel Frentano',12],['Real Casalbordino',11],['Canosa Sannita',8],['Turris Calcio Pescara',4]];
+document.getElementById('tab').innerHTML=T.map((r,i)=>`<tr class="${r[0].startsWith('Angolana')?'me':''}"><td>${i+1}</td><td class="t">${r[0]}</td><td class="p">${r[1]}</td>${[2,3,4,5,6,7].map(k=>`<td class="hm">${r[k]??'–'}</td>`).join('')}</tr>`).join('');
+const draw=k=>{document.getElementById('cal').innerHTML=C.filter(m=>k==='tutte'||(k==='casa'&&home(m))||(k==='fuori'&&!home(m))||(k==='giocate'&&m[4])).map(m=>{
+ const cl=['li',nx&&m[0]===nx[0]?'nx':'',k==='tutte'&&m[0]===16?'ret':''].join(' '),s=m[4]||(D(m[1])<today?'—':ora(m));
+ return `<div class="${cl}"><span class="g">${m[0]}ª</span><span class="dd">${f(m[1])}</span><span class="m">${home(m)?'<b>'+m[2]+'</b>':m[2]} – ${home(m)?m[3]:'<b>'+m[3]+'</b>'}</span><span class="h ${home(m)?'c':'f'}">${home(m)?'Casa':'Fuori'}</span><span class="s">${s}${m[0]===3?'<small style="display:block;font:400 11px var(--sans);color:#8A93A8">a tavolino</small>':''}</span></div>`}).join('')};
+draw('tutte');
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.f)}));
+const L=[...document.querySelectorAll('.logos img')].slice(0,11).map(i=>`<img src="${i.src}" alt="${i.alt}">`).join('');
+document.getElementById('mq').innerHTML=`<img src="${document.querySelector('.main-p img').src}" alt="Santangelo Outlet Village">`+L+`<img src="${document.querySelector('.main-p img').src}" alt="">`+L;
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
