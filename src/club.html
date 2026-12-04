@@ -156,8 +156,8 @@ h2.d span{color:var(--oro)}.light h2.d span{color:var(--blu)}
 .list{display:grid;gap:8px}
 .more{display:block;margin:16px auto 0;font:700 15px var(--sans);padding:12px 24px;border-radius:999px;border:1.5px solid var(--blu);background:transparent;color:var(--blu);cursor:pointer;min-height:44px}
 #notizie .more{border-color:#F6C70F;color:#F6C70F}
-#moreNews{display:none}
-@media(max-width:900px){.news .card.xtra{display:none}.news.all .card.xtra{display:flex}#moreNews{display:block}
+.news .card.xtra{display:none}.news.all .card.xtra{display:flex}
+@media(max-width:900px){
 #squadra .grp h3{cursor:pointer;margin-bottom:0}.grp h3 em::after{content:" ▾";color:var(--blu)}#squadra .grp ul{display:none;margin-top:10px}#squadra .grp.open ul{display:block}.grp.open h3 em::after{content:" ▴"}.grp{padding:16px 22px}#squadra .roster{grid-template-columns:1fr;gap:10px;align-items:start}.grp h3{align-items:center}}
 .li{display:grid;grid-template-columns:54px 130px 1fr 90px 80px;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 20px;font-size:16px}
 .li .g{color:var(--mut);font-weight:700}.li .dd{color:#4B556B;font-size:15px;text-transform:capitalize}
@@ -385,7 +385,7 @@ footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12
   <div class="news">
    <article class="card big reveal"><div class="ph"><img src="{{g6.jpg}}" alt="Il numero 10 al tiro a Casoli"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Casolana – Angolana 2-2</h3><p>Un punto da Casoli nella 12ª giornata. In gol Quadrini e Croce.</p><div class="dt">29 novembre 2026</div></div></article>
    <article class="card reveal"><div class="ph"><img src="{{g5.jpg}}" alt="Abbraccio di gruppo"></div><div class="tx"><div class="cat">Rubrica</div><h3>Novembre nerazzurro</h3><p>Quattro partite, quattro vittorie: il mese in immagini.</p><div class="dt">26 novembre 2026</div></div></article>
-   <article class="card reveal"><div class="ph"><img src="{{g0.jpg}}" alt="Esultanza contro il Sambuceto"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Angolana – Sambuceto 5-0</h3><p>Cinque gol al Petruzzi: Corica (doppietta), Croce, Quadrini e Brindisi.</p><div class="dt">22 novembre 2026</div></div></article>
+   <article class="card xtra reveal"><div class="ph"><img src="{{g0.jpg}}" alt="Esultanza contro il Sambuceto"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Angolana – Sambuceto 5-0</h3><p>Cinque gol al Petruzzi: Corica (doppietta), Croce, Quadrini e Brindisi.</p><div class="dt">22 novembre 2026</div></div></article>
    <article class="card xtra reveal"><div class="ph"><img src="{{g2.jpg}}" alt="Esultanza in maglia gialla"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Angolana – Virtus Castel Frentano 2-1</h3><p>In gol Corica e Palumbo nella 9ª giornata.</p><div class="dt">8 novembre 2026</div></div></article>
    <article class="card xtra reveal"><div class="ph" style="background:var(--blu);display:grid;place-items:center"><img src="{{l_outlet.png}}" alt="Santangelo Outlet Village" style="width:70%;height:auto;object-fit:contain"></div><div class="tx"><div class="cat">Partner</div><h3>Santangelo Outlet Village sulla nostra maglia</h3><p>Lo sponsor di maglia della stagione 2026/27.</p><div class="dt">Stagione 2026/27</div></div></article>
   </div>
