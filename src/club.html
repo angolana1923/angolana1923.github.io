@@ -154,6 +154,11 @@ h2.d span{color:var(--oro)}.light h2.d span{color:var(--blu)}
 .tabs button{font:600 15px var(--sans);padding:11px 20px;border-radius:999px;border:1.5px solid #C9D1E0;background:#fff;color:var(--txt);cursor:pointer;min-height:44px}
 .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .list{display:grid;gap:8px}
+.more{display:block;margin:16px auto 0;font:700 15px var(--sans);padding:12px 24px;border-radius:999px;border:1.5px solid var(--blu);background:transparent;color:var(--blu);cursor:pointer;min-height:44px}
+#notizie .more{border-color:#F6C70F;color:#F6C70F}
+#moreNews{display:none}
+@media(max-width:900px){.news .card.xtra{display:none}.news.all .card.xtra{display:flex}#moreNews{display:block}
+#squadra .grp h3{cursor:pointer;margin-bottom:0}.grp h3 em::after{content:" ▾";color:var(--blu)}#squadra .grp ul{display:none;margin-top:10px}#squadra .grp.open ul{display:block}.grp.open h3 em::after{content:" ▴"}.grp{padding:16px 22px}#squadra .roster{grid-template-columns:1fr;gap:10px;align-items:start}.grp h3{align-items:center}}
 .li{display:grid;grid-template-columns:54px 130px 1fr 90px 80px;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 20px;font-size:16px}
 .li .g{color:var(--mut);font-weight:700}.li .dd{color:#4B556B;font-size:15px;text-transform:capitalize}
 .li .h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 10px;text-align:center}
@@ -381,9 +386,10 @@ footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12
    <article class="card big reveal"><div class="ph"><img src="{{g6.jpg}}" alt="Il numero 10 al tiro a Casoli"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Casolana – Angolana 2-2</h3><p>Un punto da Casoli nella 12ª giornata. In gol Quadrini e Croce.</p><div class="dt">29 novembre 2026</div></div></article>
    <article class="card reveal"><div class="ph"><img src="{{g5.jpg}}" alt="Abbraccio di gruppo"></div><div class="tx"><div class="cat">Rubrica</div><h3>Novembre nerazzurro</h3><p>Quattro partite, quattro vittorie: il mese in immagini.</p><div class="dt">26 novembre 2026</div></div></article>
    <article class="card reveal"><div class="ph"><img src="{{g0.jpg}}" alt="Esultanza contro il Sambuceto"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Angolana – Sambuceto 5-0</h3><p>Cinque gol al Petruzzi: Corica (doppietta), Croce, Quadrini e Brindisi.</p><div class="dt">22 novembre 2026</div></div></article>
-   <article class="card reveal"><div class="ph"><img src="{{g2.jpg}}" alt="Esultanza in maglia gialla"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Angolana – Virtus Castel Frentano 2-1</h3><p>In gol Corica e Palumbo nella 9ª giornata.</p><div class="dt">8 novembre 2026</div></div></article>
-   <article class="card reveal"><div class="ph" style="background:var(--blu);display:grid;place-items:center"><img src="{{l_outlet.png}}" alt="Santangelo Outlet Village" style="width:70%;height:auto;object-fit:contain"></div><div class="tx"><div class="cat">Partner</div><h3>Santangelo Outlet Village sulla nostra maglia</h3><p>Lo sponsor di maglia della stagione 2026/27.</p><div class="dt">Stagione 2026/27</div></div></article>
+   <article class="card xtra reveal"><div class="ph"><img src="{{g2.jpg}}" alt="Esultanza in maglia gialla"></div><div class="tx"><div class="cat">Prima squadra</div><h3>Angolana – Virtus Castel Frentano 2-1</h3><p>In gol Corica e Palumbo nella 9ª giornata.</p><div class="dt">8 novembre 2026</div></div></article>
+   <article class="card xtra reveal"><div class="ph" style="background:var(--blu);display:grid;place-items:center"><img src="{{l_outlet.png}}" alt="Santangelo Outlet Village" style="width:70%;height:auto;object-fit:contain"></div><div class="tx"><div class="cat">Partner</div><h3>Santangelo Outlet Village sulla nostra maglia</h3><p>Lo sponsor di maglia della stagione 2026/27.</p><div class="dt">Stagione 2026/27</div></div></article>
   </div>
+  <button class="more" id="moreNews">Altre notizie</button>
  </div>
  <div class="gal" id="gal">
   <figure><img src="{{g3.jpg}}" alt="Contrasto a centrocampo"><figcaption>Elicese – Angolana · 01/11</figcaption></figure>
@@ -404,6 +410,7 @@ footer{background:var(--cream);color:var(--txt);border-radius:var(--r);margin:12
   <p class="lead">Le 30 giornate della Promozione Abruzzo, Girone B. In blu le partite al Petruzzi.</p>
   <div class="tabs"><button class="on" data-f="tutte">Tutte</button><button data-f="casa">In casa</button><button data-f="fuori">In trasferta</button><button data-f="giocate">Risultati</button></div>
   <div class="list" id="cal"></div>
+  <button class="more" id="moreCal">Tutto il calendario</button>
   <p class="src">Fonte: LND Comitato Regionale Abruzzo. Anticipi, posticipi e orari possono variare.</p>
  </div>
 </section>
@@ -529,10 +536,13 @@ if(nx){const d=D(nx[1]);
 document.getElementById('form').innerHTML=played.slice(-5).reverse().map(m=>{const o=out(m);return `<div class="fr"><span style="display:flex;align-items:center"><span class="o ${o}">${o}</span>${sh(m[2])} – ${sh(m[3])}</span><b>${m[4]}</b></div>`}).join('');
 const T=[['Penne 1920',27],['Pianella 2012',24],["San Vito '83",23],['Sambuceto Calcio',23],['Angolana 1923',22,12,8,1,3,24,13],['Ortona Calcio',21],['Casolana',21],['Nuovo Chieti Calcio',19],['Lauretum 1952',19],['Silvi Castrum Calcio',15],['Elicese',15],['Maiella Rapino',13],['Virtus Castel Frentano',12],['Real Casalbordino',11],['Canosa Sannita',8],['Turris Calcio Pescara',4]];
 document.getElementById('tab').innerHTML=T.map((r,i)=>`<tr class="${r[0].startsWith('Angolana')?'me':''}"><td>${i+1}</td><td class="t">${r[0]}</td><td class="p">${r[1]}</td>${[2,3,4,5,6,7].map(k=>`<td class="hm">${r[k]??'–'}</td>`).join('')}</tr>`).join('');
-const draw=k=>{document.getElementById('cal').innerHTML=C.filter(m=>k==='tutte'||(k==='casa'&&home(m))||(k==='fuori'&&!home(m))||(k==='giocate'&&m[4])).map(m=>{
+let calAll=false,calK='tutte';const draw=k=>{calK=k;let F=C.filter(m=>k==='tutte'||(k==='casa'&&home(m))||(k==='fuori'&&!home(m))||(k==='giocate'&&m[4]));const full=F.length;if(!calAll){let i=F.findIndex(m=>!m[4]&&D(m[1])>=today);if(i<0)i=F.length;F=F.slice(Math.max(0,i-3),i+3)}const mb=document.getElementById('moreCal');mb.style.display=full>F.length||calAll?'block':'none';mb.textContent=calAll?'Mostra meno':'Tutto il calendario ('+full+' partite)';document.getElementById('cal').innerHTML=F.map(m=>{
  const cl=['li',nx&&m[0]===nx[0]?'nx':'',k==='tutte'&&m[0]===16?'ret':''].join(' '),s=m[4]||(D(m[1])<today?'—':ora(m));
  return `<div class="${cl}"><span class="g">${m[0]}ª</span><span class="dd">${f(m[1])}</span><span class="m">${home(m)?'<b>'+m[2]+'</b>':m[2]} – ${home(m)?m[3]:'<b>'+m[3]+'</b>'}</span><span class="h ${home(m)?'c':'f'}">${home(m)?'Casa':'Fuori'}</span><span class="s">${s}${m[0]===3?'<small style="display:block;font:400 11px var(--sans);color:#8A93A8">a tavolino</small>':''}</span></div>`}).join('')};
 draw('tutte');
+document.getElementById('moreCal').addEventListener('click',()=>{calAll=!calAll;draw(calK);if(!calAll)document.getElementById('calendario').scrollIntoView()});
+document.getElementById('moreNews').addEventListener('click',e=>{const n=document.querySelector('.news');n.classList.toggle('all');e.target.textContent=n.classList.contains('all')?'Mostra meno':'Altre notizie'});
+document.querySelectorAll('.grp h3').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.f)}));
 const L=[...document.querySelectorAll('.logos img')].slice(0,11).map(i=>`<img src="${i.src}" alt="${i.alt}">`).join('');
 document.getElementById('mq').innerHTML=`<img src="${document.querySelector('.main-p img').src}" alt="Santangelo Outlet Village">`+L+`<img src="${document.querySelector('.main-p img').src}" alt="">`+L;
